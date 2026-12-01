@@ -1,0 +1,56 @@
+{{define "content"}}
+<h2>Статистика расходов</h2>
+<p>
+    <label>Период с: <input type="date" id="fromDate"></label>
+    <label>по: <input type="date" id="toDate"></label>
+    <button type="button" onclick="loadCategoryStats()">Показать</button>
+</p>
+<h3>Расходы по категориям</h3>
+<canvas id="categoryChart" width="600" height="300"></canvas>
+
+<p><label>Год: <input type="number" id="year" min="2000" max="2100" value="{{.Year}}"></label>
+<button type="button" onclick="loadMonthStats()">Показать</button></p>
+<h3>Расходы по месяцам</h3>
+<canvas id="monthChart" width="600" height="300"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let categoryChart = null;
+let monthChart = null;
+
+async function loadCategoryStats() {
+    const from = document.getElementById('fromDate').value;
+    const to = document.getElementById('toDate').value;
+    const params = new URLSearchParams();
+    if (from) params.set('from', from);
+    if (to) params.set('to', to);
+    const response = await fetch('/api/stats/by-category?' + params.toString());
+    const data = await response.json();
+    if (categoryChart) categoryChart.destroy();
+    categoryChart = new Chart(document.getElementById('categoryChart'), {
+        type: 'pie',
+        data: {
+            labels: data.map(item => item.category),
+            datasets: [{ data: data.map(item => item.total) }]
+        }
+    });
+}
+
+async function loadMonthStats() {
+    const year = document.getElementById('year').value;
+    const response = await fetch('/api/stats/by-month?year=' + encodeURIComponent(year));
+    const data = await response.json();
+    if (monthChart) monthChart.destroy();
+    monthChart = new Chart(document.getElementById('monthChart'), {
+        type: 'bar',
+        data: {
+            labels: data.map(item => item.month),
+            datasets: [{ label: 'Расходы', data: data.map(item => item.total) }]
+        },
+        options: { scales: { y: { beginAtZero: true } } }
+    });
+}
+loadCategoryStats();
+loadMonthStats();
+</script>
+{{end}}

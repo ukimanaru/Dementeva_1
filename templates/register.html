@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><title>Регистрация</title></head>
+<body>
+<h1>Регистрация</h1>
+{{if .Error}}<p style="color:red">{{.Error}}</p>{{end}}
+<form action="/register" method="POST">
+    <p><label>Email:</label><br><input type="email" name="email" value="{{.Email}}" required></p>
+    <p><label>Пароль (не менее 8 символов):</label><br><input type="password" name="password" minlength="8" required></p>
+    <button type="submit">Создать аккаунт</button>
+</form>
+<p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+</body></html>

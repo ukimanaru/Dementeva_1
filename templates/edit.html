@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Изменить расход</title></head>
+<body>
+<header>
+    <h1>Мой учет расходов</h1>
+    <nav><a href="/">Главная</a> | <a href="/expenses">Расходы</a> | <a href="/stats">Статистика</a> | <a href="/about">О проекте</a></nav>
+</header>
+<hr>
+<main>
+    <h2>Изменить расход</h2>
+    <form action="/expenses/edit?id={{.Expense.ID}}" method="POST">
+        <p><label>Описание:</label><br><input type="text" name="description" value="{{.Expense.Description}}" required></p>
+        <p><label>Сумма:</label><br><input type="number" name="amount" step="0.01" min="0.01" value="{{.Expense.Amount}}" required></p>
+        <p><label>Дата:</label><br><input type="date" name="date" value="{{.Expense.Date}}" required></p>
+        <p><label>Категория:</label><br>
+            <select name="category_id" required>
+                {{range .Categories}}<option value="{{.ID}}" {{if eq .ID $.Expense.CategoryID}}selected{{end}}>{{.Name}}</option>{{end}}
+            </select>
+        </p>
+        <button type="submit">Сохранить</button> <a href="/expenses">Отмена</a>
+    </form>
+</main>
+</body>
+</html>
