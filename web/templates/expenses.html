@@ -1,0 +1,34 @@
+{{define "content"}}
+<h1>Мои расходы</h1>
+<div class="summary"><section class="panel"><span class="muted">Расходы по выбранному фильтру</span><strong>{{money .Total}} ₽</strong></section><section class="panel"><span class="muted">Количество записей</span><strong>{{.Count}}</strong></section></div>
+{{if .Error}}<div class="error" role="alert">{{.Error}}</div>{{end}}
+<section class="panel">
+<h2>Фильтры</h2>
+<form action="/expenses" method="get" class="filters">
+<label>Категория<select name="category"><option value="0">Все категории</option>{{range .Categories}}<option value="{{.ID}}" {{if eq .ID $.CategoryID}}selected{{end}}>{{.Name}}</option>{{end}}</select></label>
+<label>Дата от<input type="date" name="from" value="{{.FromDate}}"></label>
+<label>Дата до<input type="date" name="to" value="{{.ToDate}}"></label>
+<div class="actions"><button type="submit">Применить</button><a class="secondary" href="/expenses">Сбросить</a></div>
+</form>
+</section>
+<section class="panel">
+<h2>Список расходов</h2>
+<div class="table-wrap">
+<table><thead><tr><th>Описание</th><th>Сумма, ₽</th><th>Дата</th><th>Категория</th><th>Действия</th></tr></thead><tbody>
+{{range .Expenses}}<tr><td>{{.Description}}</td><td class="amount">{{money .Amount}}</td><td>{{.Date}}</td><td>{{.CategoryName}}</td><td><div class="actions"><a href="/expenses/edit?id={{.ID}}">Изменить</a><form action="/expenses/delete" method="post" class="inline" onsubmit="return confirm('Удалить этот расход?')"><input type="hidden" name="csrf" value="{{$.CSRF}}"><input type="hidden" name="id" value="{{.ID}}"><button type="submit" class="danger">Удалить</button></form></div></td></tr>
+{{else}}<tr><td colspan="5" class="empty">Расходов пока нет</td></tr>{{end}}
+</tbody></table>
+</div>
+</section>
+<section class="panel">
+<h2>Добавить расход</h2>
+<form action="/expenses" method="post" class="expense-form">
+<input type="hidden" name="csrf" value="{{.CSRF}}">
+<label>Описание<input name="description" value="{{.Expense.Description}}" required maxlength="300" placeholder="Например, продукты"></label>
+<label>Сумма, ₽<input type="number" step="0.01" min="0.01" name="amount" value="{{.AmountText}}" required></label>
+<label>Дата<input type="date" name="date" value="{{.Expense.Date}}" required></label>
+<label>Категория<select name="category_id" required><option value="">Выберите категорию</option>{{range .Categories}}<option value="{{.ID}}" {{if eq .ID $.Expense.CategoryID}}selected{{end}}>{{.Name}}</option>{{end}}</select></label>
+<div><button type="submit">Добавить</button></div>
+</form>
+</section>
+{{end}}

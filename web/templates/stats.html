@@ -1,0 +1,13 @@
+{{define "content"}}
+<h1>Статистика расходов</h1>
+<div class="charts">
+<section class="panel"><h2>По категориям</h2>
+<form id="category-form" class="stack-form"><div class="date-row"><label>Дата от<input type="date" name="from" value="{{.FromDate}}"></label><label>Дата до<input type="date" name="to" value="{{.ToDate}}"></label></div><div><button type="submit">Показать</button></div></form>
+<div class="chart-area"><canvas id="category-chart" aria-label="Расходы по категориям"></canvas><p class="muted" id="category-message" role="status"></p></div><table class="stats-table"><thead><tr><th>Категория</th><th>Сумма, ₽</th></tr></thead><tbody id="category-rows"></tbody></table>
+</section>
+<section class="panel"><h2>По месяцам</h2>
+<form id="month-form" class="stack-form"><label>Год<input type="number" name="year" value="{{.Year}}" min="1000" max="9999" required></label><div><button type="submit">Показать</button></div></form>
+<div class="chart-area"><canvas id="month-chart" aria-label="Расходы по месяцам"></canvas><p class="muted" id="month-message" role="status"></p></div><table class="stats-table"><thead><tr><th>Месяц</th><th>Сумма, ₽</th></tr></thead><tbody id="month-rows"></tbody></table>
+</section></div>
+<script src="/static/chart.umd.min.js"></script><script src="/static/stats.js"></script>
+{{end}}

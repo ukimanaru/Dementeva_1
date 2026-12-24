@@ -1,0 +1,8 @@
+{{define "content"}}
+<section class="panel narrow"><h1>Регистрация</h1>
+{{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+<form action="/register" method="post" class="stack-form">
+<label>Электронная почта<input type="email" name="email" value="{{.Email}}" required autocomplete="email"></label>
+<label>Пароль<input type="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password"><small>Не менее 8 символов</small></label>
+<button type="submit">Создать аккаунт</button></form><p>Уже есть аккаунт? <a href="/login">Войти</a></p></section>
+{{end}}
